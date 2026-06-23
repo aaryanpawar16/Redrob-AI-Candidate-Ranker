@@ -1,0 +1,55 @@
+team_name: "your-team-name-here"
+
+primary_contact:
+  name: "Full Name"
+  email: "primary@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Full Name"
+    email: "primary@example.com"
+    role: "Team Lead / ML Engineer"
+
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local CPU Machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 22.04 / macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion and code review.
+  All candidate ranking logic, feature engineering, and scoring weights
+  were designed and implemented by the team. No candidate data was fed
+  to any LLM. The ranking step makes zero external API calls.
+
+methodology_summary: |
+  Three-layer ranking system for the Senior AI Engineer JD.
+  Layer 1: Rule-based honeypot detection flags ~80 impossible profiles to score 0.
+  Layer 2: 18-dimensional feature scoring covers required/preferred skills with
+  an endorsement+duration trust multiplier, career signals (YoE fit, product vs
+  consulting fraction, NLP/IR domain fit, production deployment evidence, tenure
+  stability, code-writing evidence), location, and 7 behavioral signals from the
+  Redrob platform (recency, responsiveness, notice period, platform credibility).
+  Layer 3: TF-IDF cosine similarity between JD text and candidate text provides
+  a semantic signal over the top-2000 pre-screened candidates.
+  Final score = 70% features + 30% semantic. Runtime ~2-3 min on CPU for 100K.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
