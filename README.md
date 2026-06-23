@@ -230,4 +230,4 @@ Claude was used for architecture discussion and code review. GitHub Copilot was 
 
 ---
 
-*Redrob Data & AI Challenge 2026 · Team India Runs*
+*India Runs Redrob Data & AI Challenge 2026 · Team Mavericks*
